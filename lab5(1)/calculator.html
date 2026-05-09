@@ -1,0 +1,79 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="калькулятор, математика, функции">
+    <meta name="description" content="Web-калькулятор">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Web-калькулятор</title>
+    <script>
+        function calc(op) {
+            var a = +document.f.T1.value;
+            var b = +document.f.T2.value;
+            var r = 0;
+            if (op == '+') r = a + b;
+            if (op == '-') r = a - b;
+            if (op == '*') r = a * b;
+            if (op == '/') r = a / b;
+            if (op == 'pow') r = Math.pow(a, b);
+            if (op == 'abs') r = Math.abs(a);
+            if (op == 'sqrt') r = Math.sqrt(a);
+            if (op == 'exp') r = Math.exp(a);
+            if (op == 'ln') r = Math.log(a);
+            if (op == 'sin') r = Math.sin(a);
+            if (op == 'cos') r = Math.cos(a);
+            if (op == 'tg') r = Math.tan(a);
+            document.f.T3.value = r;
+        }
+
+        function tochnost() {
+            var t = prompt("Введите точность:", "2");
+            document.f.T3.value = (+document.f.T3.value).toFixed(+t);
+        }
+
+        function steer() {
+            document.f.T1.value = 0;
+            document.f.T2.value = 0;
+            document.f.T3.value = 0;
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Web-калькулятор</h1>
+    <p><strong>Студент:</strong> Золотарев Александр Евгеньевич</p>
+
+    <form name="f">
+        <input type="text" name="T1" size="10" value="0">
+        <input type="text" name="T2" size="10" value="0">
+        <input type="text" name="T3" readonly size="10" value="0">
+        <br><br>
+
+        <input type="button" value="+" onclick="calc('+')">
+        <input type="button" value="-" onclick="calc('-')">
+        <input type="button" value="*" onclick="calc('*')">
+        <input type="button" value="/" onclick="calc('/')">
+        <input type="button" value="X^Y" onclick="calc('pow')">
+        <input type="button" value="|X|" onclick="calc('abs')">
+        <br><br>
+
+        <input type="button" value="√X" onclick="calc('sqrt')">
+        <input type="button" value="exp" onclick="calc('exp')">
+        <input type="button" value="ln" onclick="calc('ln')">
+        <input type="button" value="sin" onclick="calc('sin')">
+        <input type="button" value="cos" onclick="calc('cos')">
+        <input type="button" value="tg" onclick="calc('tg')">
+        <br><br>
+
+        <input type="button" value="Точность" onclick="tochnost()">
+        <input type="button" value="ceil" onclick="document.f.T3.value = Math.ceil(+document.f.T3.value)">
+        <input type="button" value="floor" onclick="document.f.T3.value = Math.floor(+document.f.T3.value)">
+        <input type="button" value="round" onclick="document.f.T3.value = Math.round(+document.f.T3.value)">
+        <input type="button" value="CE" onclick="steer()">
+    </form>
+
+    <p><a href="index.html">На главную</a></p>
+    <hr>
+    <p>&copy; Золотарев Александр Евгеньевич</p>
+
+</body>
+</html>
